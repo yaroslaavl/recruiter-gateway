@@ -1,0 +1,118 @@
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "${FRONTEND_ORIGIN:http://localhost:3000}"
+
+            allowedMethods:
+              - "GET"
+              - "POST"
+              - "PATCH"
+              - "PUT"
+              - "DELETE"
+              - "OPTIONS"
+            allowedHeaders:
+              - "*"
+            exposedHeaders:
+              - "Authorization"
+            allowCredentials: true
+
+      routes:
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URL:http://localhost:8080}
+          predicates:
+            - Path=/auth/**
+          filters:
+            - RewritePath=/auth/(?<remaining>.*), /api/v1/auth/${remaining}
+
+        - id: user-service
+          uri: ${USER_SERVICE_URL:http://localhost:8080}
+          predicates:
+            - Path=/user/**
+          filters:
+            - RewritePath=/user/(?<remaining>.*), /api/v1/user/${remaining}
+
+        - id: user-service-company
+          uri: ${USER_SERVICE_URL:http://localhost:8080}
+          predicates:
+            - Path=/company/**
+          filters:
+            - RewritePath=/company/(?<remaining>.*), /api/v1/company/${remaining}
+
+        - id: user-service-nip
+          uri: ${USER_SERVICE_URL:http://localhost:8080}
+          predicates:
+            - Path=/nip/**
+          filters:
+            - RewritePath=/nip/(?<remaining>.*), /api/v1/nip/${remaining}
+
+        - id: user-service-recruiter-request
+          uri: ${USER_SERVICE_URL:http://localhost:8080}
+          predicates:
+            - Path=/recruiter-registration-request/**
+          filters:
+            - RewritePath=/recruiter-registration-request/(?<remaining>.*), /api/v1/recruiter-registration-request/${remaining}
+
+        - id: recruiting-service-vacancies
+          uri: ${RECRUITING_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/vacancies/**
+          filters:
+            - RewritePath=/vacancies/(?<remaining>.*), /api/v1/vacancies/${remaining}
+
+        - id: recruiting-service-applications
+          uri: ${RECRUITING_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/applications/**
+          filters:
+            - RewritePath=/applications/(?<remaining>.*), /api/v1/applications/${remaining}
+
+        - id: recruiting-service-categories
+          uri: ${RECRUITING_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/categories/**
+          filters:
+            - RewritePath=/categories/(?<remaining>.*), /api/v1/categories/${remaining}
+
+        - id: recruiting-service-report
+          uri: ${RECRUITING_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/report-system/**
+          filters:
+            - RewritePath=/report-system/(?<remaining>.*), /api/v1/report-system/${remaining}
+
+        - id: notification-service
+          uri: ${NOTIFICATION_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/mail/**
+          filters:
+            - RewritePath=/mail/(?<remaining>.*), /api/v1/mail/${remaining}
+
+        - id: cv-service
+          uri: ${CV_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/cv/**
+          filters:
+            - RewritePath=/cv/(?<remaining>.*), /api/v1/cv/${remaining}
+
+        - id: communication-service-chats
+          uri: ${COMMUNICATION_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/chats/**
+          filters:
+            - RewritePath=/chats/(?<remaining>.*), /api/v1/chats/${remaining}
+
+        - id: communication-service-call
+          uri: ${COMMUNICATION_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/call/**
+          filters:
+            - RewritePath=/call/(?<remaining>.*), /api/v1/call/${remaining}
+
+        - id: communication-ws
+          uri: ${COMMUNICATION_WS_URL:ws://localhost:8084}
+          predicates:
+            - Path=/ws/**,/rtc/**
